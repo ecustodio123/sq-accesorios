@@ -10,6 +10,10 @@ import {
 } from './content'
 import './styles.css'
 
+const isStore = window.location.pathname.replace(/\/$/, '') === STORE_URL
+const TiendaPage = React.lazy(() => import('./TiendaPage'))
+if (isStore) document.title = 'Tienda | S.Q. Accesorios'
+
 function Photo({ name, alt = '', width = 502, height = 502, priority = false, srcSet, sizes }) {
   return (
     <img
@@ -27,7 +31,7 @@ function Photo({ name, alt = '', width = 502, height = 502, priority = false, sr
 
 function Brand() {
   return (
-    <a className="brand" href="#inicio">
+    <a className="brand" href="/#inicio">
       <Photo name="logo" width={150} height={150} />
       <span>S.Q. <small>Accesorios</small></span>
     </a>
@@ -45,7 +49,7 @@ function Action({ href = STORE_URL, variant = 'primary', icon: Icon, children })
 
 function NavLinks({ onNavigate }) {
   return navigation.map(([href, label]) => (
-    <a key={href} href={href} onClick={onNavigate}>{label}</a>
+    <a key={href} href={`/${href}`} onClick={onNavigate}>{label}</a>
   ))
 }
 
@@ -327,18 +331,28 @@ function App() {
     <>
       <Header />
       <main id="contenido" tabIndex={-1}>
-        <Hero />
-        <Catalog />
-        <Personalization />
-        <GiftsAndAbout />
-        <Ordering />
-        <Social />
-        <Contact />
+        {isStore ? (
+          <React.Suspense fallback={<p className="container" role="status">Cargando tienda…</p>}>
+            <TiendaPage />
+          </React.Suspense>
+        ) : (
+          <>
+            <Hero />
+            <Catalog />
+            <Personalization />
+            <GiftsAndAbout />
+            <Ordering />
+            <Social />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
-      <a className="floating-contact" href={WHATSAPP_GENERAL} aria-label="Consultar a S.Q. Accesorios por WhatsApp">
-        <MessageCircle size={25} aria-hidden="true" />
-      </a>
+      {!isStore && (
+        <a className="floating-contact" href={WHATSAPP_GENERAL} aria-label="Consultar a S.Q. Accesorios por WhatsApp">
+          <MessageCircle size={25} aria-hidden="true" />
+        </a>
+      )}
     </>
   )
 }

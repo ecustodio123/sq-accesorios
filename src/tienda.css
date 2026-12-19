@@ -1,0 +1,20 @@
+.tienda { min-height: 70vh; }
+
+.site-header:has(.site-nav.is-open) { z-index: 66; }
+
+.tienda .kc-commerce-root {
+  --kc-commerce-store-padding: max(var(--gutter), (100vw - var(--measure)) / 2);
+}
+
+.tienda .kc-product-card__title {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.tienda .kc-product-card__button:enabled:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Keep the transient confirmation below the open cart and checkout. */
+.tienda .kc-cart-toast { z-index: 69; }

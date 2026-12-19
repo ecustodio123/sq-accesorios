@@ -1,4 +1,4 @@
-export const STORE_URL = 'https://kafkatech.online/accesorios-kafka/stores?id=6'
+export const STORE_URL = '/tienda'
 export const INSTAGRAM_URL = 'https://www.instagram.com/s.q.accesorios/'
 const WHATSAPP_URL = 'https://wa.me/51986307045'
 
