@@ -1,20 +1,111 @@
-.tienda { min-height: 70vh; }
+#root:has(.tienda) .site-header:has(.site-nav.is-open) { z-index: 66; }
+#root:has(.tienda) .site-footer { background: var(--color-rose-light); }
 
-.site-header:has(.site-nav.is-open) { z-index: 66; }
+.tienda { min-height: 70vh; }
 
 .tienda .kc-commerce-root {
   --kc-commerce-store-padding: max(var(--gutter), (100vw - var(--measure)) / 2);
 }
 
-.tienda .kc-product-card__title {
-  font-family: var(--font-body);
-  letter-spacing: normal;
-  line-height: 1.3;
+.tienda .kc-commerce-store__header {
+  background: var(--gradient-rose);
+  border-bottom: 0;
+  padding-block: clamp(1.5rem, 3vw, 2.75rem);
 }
 
-.tienda .kc-product-card__button:enabled:hover {
-  background: var(--color-primary-hover);
+.tienda .kc-commerce-store__eyebrow {
+  letter-spacing: .14em;
+  color: var(--color-primary-hover);
+}
+
+.tienda .kc-commerce-store__title { font-size: clamp(2.5rem, 4vw, 3.75rem); }
+.tienda .kc-category-section__title { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+
+.tienda .kc-commerce-store__toolbar {
+  background: var(--color-rose-light);
+  border-bottom: 1px solid var(--color-rose);
+}
+
+.tienda .kc-commerce-store__search input,
+.tienda .kc-commerce-store__filter-trigger,
+.tienda .kc-commerce-store__favorites-toggle,
+.tienda .kc-checkout-modal__fields :is(input, select),
+.tienda .kc-cart-summary__control {
+  background: var(--color-white);
+  box-shadow: none;
+}
+
+.tienda .kc-commerce-store__search input::placeholder { color: var(--color-soft-ink); }
+
+.tienda .kc-commerce-store__dropdown-trigger,
+.tienda .kc-commerce-store__mobile-menu-trigger,
+.tienda .kc-category-section__view-all,
+.tienda .kc-commerce-store__view-all-bar,
+.tienda .kc-commerce-store__toolbar button:is([aria-expanded="true"], [aria-pressed="true"]),
+.tienda .kc-commerce-store__favorites-toggle--active,
+.tienda .kc-commerce-store__filter-trigger--active,
+.tienda .kc-commerce-store__sort-option--active,
+.tienda .kc-commerce-store__dropdown-menu .kc-commerce-store__category-option:hover {
+  background: var(--color-rose);
+  color: var(--color-ink);
+}
+
+.tienda .kc-commerce-store__dropdown-trigger { justify-content: center; }
+.tienda .kc-commerce-store__category-thumb { background: var(--color-rose); }
+
+.tienda .kc-product-card,
+.tienda .kc-category-discovery__card {
+  background: var(--color-white);
+  border-color: var(--color-rose-light);
+  box-shadow: 0 4px 16px #30272D08;
+}
+
+.tienda .kc-product-card__title {
+  letter-spacing: normal;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.tienda .kc-product-card__description--empty { display: none; }
+.tienda .kc-product-card__favorite { background: var(--color-white); }
+.tienda .kc-product-card__favorite--active {
+  background: var(--color-rose-light);
+  color: var(--color-primary-hover);
+  border-color: var(--color-accent);
+}
+
+.tienda .kc-product-rating__stars-fill { color: var(--color-primary); }
+.tienda .kc-cart-launcher__badge { background: var(--color-ink); }
+.tienda .kc-cart-launcher { box-shadow: 0 5px 16px #A64D7033; }
+
+.tienda .kc-commerce-root :is(button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .tienda .kc-product-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 24px #A64D701A;
+  }
+
+  .tienda :is(.kc-product-card__button, .kc-category-section__view-all,
+    .kc-whatsapp-checkout__button, .kc-checkout-modal__submit, .kc-cart-launcher):enabled:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-white);
+  }
 }
 
 /* Keep the transient confirmation below the open cart and checkout. */
 .tienda .kc-cart-toast { z-index: 69; }
+
+@media (max-width: 767px) {
+  .tienda .kc-commerce-store__search input:placeholder-shown { text-overflow: ellipsis; }
+  .tienda .kc-category-section__title { font-size: min(5.8vw, 1.5rem); }
+  .tienda .kc-category-section__header {
+    flex-direction: row;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tienda .kc-category-section__view-all { flex: none; min-height: 44px; }
+}

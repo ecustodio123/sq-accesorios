@@ -106,7 +106,7 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-label">ACCESORIOS CON SIGNIFICADO</p>
           <hgroup>
-            <h1 id="hero-heading">Detalles que cuentan historias.</h1>
+            <h1 id="hero-heading">Detalles que cuentan <span>historias</span>.</h1>
             <p className="hero-description">
               Descubre accesorios que reflejan tu personalidad, celebran tus momentos especiales y convierten cada detalle en algo único.
             </p>

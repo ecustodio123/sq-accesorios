@@ -15,7 +15,7 @@ const theme = {
   text: 'var(--color-ink)',
   mutedText: 'var(--color-soft-ink)',
   border: 'var(--color-border)',
-  radius: '4px',
+  radius: '10px',
   fontFamily: 'var(--font-body)',
 }
 
